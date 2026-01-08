@@ -1,0 +1,37 @@
+REPORT ZTESTE01.
+
+
+SELECTION-SCREEN BEGIN OF BLOCK b1 WITH FRAME.
+      PARAMETERS: 
+                  lp_cat TYPE c.
+SELECTION-SCREEN END OF BLOCK b1.
+
+START-OF-SELECTION.
+
+DATA: ld_tipo TYPE string.
+
+CASE lp_cat.
+  WHEN 'A'.
+  ld_tipo = 'MOTO'.
+
+.
+  WHEN 'B '.
+  ld_tipo = 'CARRO'.
+
+
+  WHEN 'C'.
+  ld_tipo = 'VEICULO DE CARGA'.
+
+
+  WHEN 'D'.
+  ld_tipo = 'VEICULO DE TRANSPORTE DE PASSAGEIROS'.
+
+
+  WHEN 'E'.
+  ld_tipo = 'CAMINHÃO'.
+  
+  WHEN OTHERS.
+    ld_tipo = 'INVALIDO!'.
+ENDCASE.
+
+WRITE: 'Sua carta é de:', ld_tipo.
